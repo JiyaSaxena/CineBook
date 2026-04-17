@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineBook – Online Ticket Booking</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500&display=swap"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Navigation tabs -->
+    <div class="tabs-outer">
+      <button class="tab-btn" data-screen="login"   onclick="showScreen('login')">1. Login</button>
+      <button class="tab-btn" data-screen="movies"  onclick="showScreen('movies')">2. Movies</button>
+      <button class="tab-btn" data-screen="seats"   onclick="showScreen('seats')">3. Seats</button>
+      <button class="tab-btn" data-screen="payment" onclick="showScreen('payment')">4. Payment</button>
+      <button class="tab-btn" data-screen="confirm" onclick="showScreen('confirm')">5. Ticket</button>
+      <button class="tab-btn" data-screen="history" onclick="showScreen('history')">6. History</button>
+    </div>
+
+    <!-- Phone frame -->
+    <div class="phone-frame">
+      <div class="screen" id="screen-login"></div>
+      <div class="screen" id="screen-movies"></div>
+      <div class="screen" id="screen-seats"></div>
+      <div class="screen" id="screen-payment"></div>
+      <div class="screen" id="screen-confirm"></div>
+      <div class="screen" id="screen-history"></div>
+    </div>
+
+  </div>
+
+  <!-- Floating Live DB Button -->
+  <button class="db-fab" onclick="openDB()">
+    <span class="db-fab-dot"></span>
+    Live DB
+  </button>
+
+  <!-- DB Viewer Overlay Panel -->
+  <div class="db-overlay" id="db-overlay" onclick="closeDBOutside(event)">
+    <div class="db-panel">
+      <div class="db-topbar">
+        <div>
+          <div class="db-title">📦 CineBook Database</div>
+          <div class="db-subtitle">Live in-memory state · updates on each transaction</div>
+        </div>
+        <button class="db-close" onclick="closeDB()">✕ Close</button>
+      </div>
+      <div class="db-tabs" id="db-tabs"></div>
+      <div class="db-body" id="db-body"></div>
+    </div>
+  </div>
+
+  <!-- JS loaded last so DOM is ready -->
+  <script src="app.js"></script>
+
+</body>
+</html>

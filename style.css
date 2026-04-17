@@ -1,0 +1,724 @@
+/* ==============================
+   CineBook - Online Ticket System
+   style.css
+   ============================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy: #1a1a2e;
+  --gold: #e8c96d;
+  --gold-light: #fef9ec;
+  --gold-text: #a07c20;
+  --white: #ffffff;
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --border: rgba(0,0,0,0.10);
+  --text: #1a1a1a;
+  --text2: #666;
+  --text3: #999;
+  --success: #2d7a4f;
+  --success-bg: #eaf5ee;
+  --danger: #b83232;
+  --danger-bg: #fceaea;
+  --warning: #a07c20;
+  --warning-bg: #fef9ec;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+/* ---- App Shell ---- */
+.app-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.phone-frame {
+  background: var(--surface);
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+  min-height: 680px;
+}
+
+.status-bar {
+  background: var(--navy);
+  color: rgba(255,255,255,0.8);
+  font-size: 11px;
+  padding: 8px 18px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---- Screens ---- */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ---- Headers ---- */
+.cinema-header {
+  background: var(--navy);
+  padding: 20px 20px 26px;
+}
+.cinema-header .subtitle {
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cinema-header h1 {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---- Content Area ---- */
+.content { padding: 16px; }
+
+/* ---- Buttons ---- */
+.btn-primary {
+  width: 100%;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  margin-top: 6px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  width: 100%;
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  font-size: 13px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: var(--surface2); }
+
+/* ---- Status Badges ---- */
+.badge {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 500;
+}
+.badge.success { background: var(--success-bg); color: var(--success); }
+.badge.pending  { background: var(--warning-bg); color: var(--warning); }
+.badge.danger   { background: var(--danger-bg);  color: var(--danger);  }
+
+/* ---- Nav Tabs (outside phone) ---- */
+.tabs-outer {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.tab-btn.active {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--navy);
+  font-weight: 500;
+}
+
+/* ==========================
+   SCREEN 1 — LOGIN
+   ========================== */
+.login-wrap { padding: 28px 20px; }
+
+.logo-area {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.logo-circle {
+  width: 68px; height: 68px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+}
+.logo-circle svg { width: 30px; height: 30px; }
+.logo-area h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--text);
+}
+.logo-area p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--gold); }
+
+.divider { text-align: center; font-size: 12px; color: var(--text3); margin: 14px 0; }
+.link-text { text-align: center; font-size: 13px; color: var(--text2); margin-top: 12px; }
+.link-text span { color: var(--navy); font-weight: 500; cursor: pointer; }
+
+/* Quick user login chips */
+.user-chips { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.user-chip:hover { border-color: var(--gold); }
+.user-chip .avatar {
+  width: 32px; height: 32px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  font-size: 13px; font-weight: 600;
+  flex-shrink: 0;
+}
+.user-chip .uname { font-size: 13px; font-weight: 500; }
+.user-chip .uemail { font-size: 11px; color: var(--text2); }
+
+/* ==========================
+   SCREEN 2 — MOVIE SELECTION
+   ========================== */
+.date-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.date-chip {
+  flex-shrink: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 13px;
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.date-chip.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+.date-chip .day { font-weight: 500; font-size: 14px; display: block; }
+
+.movie-card {
+  background: var(--surface2);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+  cursor: pointer;
+}
+.movie-card:hover { border-color: var(--gold); }
+
+.movie-poster {
+  width: 74px;
+  flex-shrink: 0;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px 8px;
+}
+.movie-poster .genre {
+  writing-mode: vertical-rl;
+  color: var(--gold);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.movie-info { padding: 12px 12px 12px 0; flex: 1; }
+.movie-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+.movie-meta  { font-size: 11px; color: var(--text2); margin-bottom: 8px; }
+
+.tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.tag {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  color: var(--text2);
+}
+.tag.gold { background: var(--gold-light); border-color: var(--gold); color: var(--gold-text); }
+
+.book-btn {
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: 6px;
+  padding: 5px 13px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.book-btn:hover { opacity: 0.85; }
+
+/* ---- Mini Calendar ---- */
+.cal-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  margin-bottom: 4px;
+}
+.cal-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px; font-weight: 500;
+}
+.cal-nav button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 26px; height: 26px;
+  cursor: pointer;
+  font-size: 15px; line-height: 1;
+  color: var(--text);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.cal-head {
+  font-size: 10px; font-weight: 500;
+  color: var(--text3);
+  text-align: center;
+  padding: 3px 0;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s;
+}
+.cal-cell.empty   { cursor: default; }
+.cal-cell:not(.empty):hover { background: var(--surface); }
+.cal-cell.today   { font-weight: 600; color: var(--navy); }
+.cal-cell.has-event { font-weight: 500; }
+.cal-cell.sel     { background: var(--navy) !important; color: var(--gold) !important; }
+.ev-dot {
+  position: absolute; bottom: 2px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.cal-cell.sel .ev-dot { background: var(--white); }
+
+/* ==========================
+   SCREEN 3 — SEAT SELECTION
+   ========================== */
+.screen-bar-visual { text-align: center; margin-bottom: 18px; }
+.screen-bar {
+  background: linear-gradient(90deg, transparent, var(--navy) 20%, var(--navy) 80%, transparent);
+  height: 6px; border-radius: 2px; margin-bottom: 5px;
+}
+.screen-label { font-size: 10px; color: var(--text3); letter-spacing: 2px; }
+
+.seat-grid {
+  display: flex; flex-direction: column;
+  gap: 6px; align-items: center;
+  margin-bottom: 16px;
+}
+.seat-row { display: flex; gap: 5px; align-items: center; }
+.row-label { font-size: 10px; color: var(--text3); width: 14px; text-align: center; }
+
+.seat {
+  width: 28px; height: 24px;
+  border-radius: 4px 4px 2px 2px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+}
+.seat::after {
+  content: '';
+  position: absolute;
+  bottom: 3px; left: 3px; right: 3px; height: 3px;
+  border-radius: 1px;
+  background: rgba(0,0,0,0.1);
+}
+.seat.booked   { opacity: 0.35; cursor: not-allowed; }
+.seat.selected { background: var(--navy); border-color: var(--navy); }
+.seat.selected::after { background: var(--gold); }
+.seat.premium  { border-color: var(--gold); }
+.seat.premium::after { background: rgba(232,201,109,0.4); }
+
+.legend {
+  display: flex; gap: 14px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text2); }
+.legend-dot {
+  width: 14px; height: 12px;
+  border-radius: 3px 3px 1px 1px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+}
+.legend-dot.booked   { opacity: 0.35; }
+.legend-dot.selected { background: var(--navy); border-color: var(--navy); }
+.legend-dot.premium  { border-color: var(--gold); }
+
+.seat-summary {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px;
+}
+.seat-summary .info  { font-size: 12px; color: var(--text2); }
+.seat-summary .price { font-size: 18px; font-weight: 500; }
+
+/* ==========================
+   SCREEN 4 — PAYMENT
+   ========================== */
+.booking-summary-card {
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.booking-summary-card .movie-nm { color: var(--gold); font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.booking-summary-card .det      { color: rgba(255,255,255,0.6); font-size: 12px; line-height: 1.6; }
+.booking-summary-card .total    { color: var(--white); font-size: 22px; font-weight: 500; margin-top: 12px; }
+
+.section-label {
+  font-size: 11px; font-weight: 500;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.payment-option {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.payment-option.selected { border-color: var(--gold); background: var(--gold-light); }
+.payment-option .icon {
+  width: 34px; height: 34px;
+  background: var(--surface2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.payment-option .name { font-size: 13px; font-weight: 500; }
+.payment-option .sub  { font-size: 11px; color: var(--text2); }
+
+.radio {
+  margin-left: auto;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.payment-option.selected .radio { border-color: var(--gold); background: var(--gold); }
+.radio-inner { width: 6px; height: 6px; border-radius: 50%; background: var(--navy); }
+
+/* ==========================
+   SCREEN 5 — CONFIRMATION
+   ========================== */
+.confirm-wrap { text-align: center; padding: 30px 20px 20px; }
+
+.check-circle {
+  width: 76px; height: 76px;
+  background: var(--navy);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px;
+}
+.check-circle svg { width: 34px; height: 34px; }
+.confirm-wrap h2 { font-family: var(--font-display); font-size: 22px; margin-bottom: 6px; }
+.confirm-wrap > p { font-size: 13px; color: var(--text2); margin-bottom: 22px; line-height: 1.6; }
+
+.e-ticket {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-align: left;
+  margin-bottom: 16px;
+}
+.e-ticket .top { background: var(--navy); padding: 16px; }
+.e-ticket .top .title      { color: var(--gold); font-size: 16px; font-weight: 500; font-family: var(--font-display); }
+.e-ticket .top .venue-text { color: rgba(255,255,255,0.55); font-size: 11px; margin-top: 3px; }
+
+.ticket-dashes { border: none; border-top: 2px dashed var(--border); }
+.ticket-body   { padding: 14px 16px; }
+.ticket-row    { display: flex; justify-content: space-between; margin-bottom: 9px; }
+.t-label { font-size: 11px; color: var(--text2); }
+.t-value { font-size: 12px; font-weight: 500; }
+.t-value.gold { color: var(--gold-text); }
+.ticket-footer {
+  text-align: center;
+  font-size: 10px; color: var(--text3);
+  letter-spacing: 2px;
+  padding: 9px;
+  border-top: 1px solid var(--border);
+  font-family: monospace;
+}
+
+/* ==========================
+   SCREEN 6 — BOOKING HISTORY
+   ========================== */
+.txn-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+.txn-ticket {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.txn-ticket .top {
+  background: var(--navy);
+  padding: 12px 16px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.txn-ticket .top .title      { color: var(--gold); font-size: 14px; font-weight: 500; font-family: var(--font-display); }
+.txn-ticket .top .venue-text { color: rgba(255,255,255,0.5); font-size: 10px; margin-top: 2px; }
+.txn-ticket .top .bid        { color: rgba(255,255,255,0.4); font-size: 10px; font-family: monospace; }
+
+.txn-ticket .tbody { padding: 10px 14px; }
+.txn-row   { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.txn-label { font-size: 10px; color: var(--text2); }
+.txn-value { font-size: 11px; font-weight: 500; }
+
+.txn-footer {
+  text-align: center;
+  font-size: 9px; color: var(--text3);
+  letter-spacing: 2px;
+  padding: 7px;
+  border-top: 1px dashed var(--border);
+  font-family: monospace;
+}
+.no-txn { text-align: center; padding: 40px 20px; color: var(--text3); font-size: 13px; }
+
+/* ==========================
+   LIVE DB VIEWER
+   ========================== */
+
+/* Floating trigger button */
+.db-fab {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--navy);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  z-index: 999;
+  display: flex; align-items: center; gap: 6px;
+  transition: transform 0.2s;
+}
+.db-fab:hover { transform: scale(1.05); }
+
+.db-fab-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Overlay + panel */
+.db-overlay {
+  position: fixed; inset: 0;
+  background: rgba(10,10,20,0.85);
+  z-index: 1000;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.db-overlay.open { display: flex; }
+
+.db-panel {
+  background: #0f0f1a;
+  width: 100%; max-width: 520px;
+  max-height: 90vh;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(232,201,109,0.2);
+}
+
+.db-topbar {
+  background: #1a1a2e;
+  padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(232,201,109,0.15);
+}
+.db-topbar .db-title    { color: var(--gold); font-family: var(--font-display); font-size: 16px; }
+.db-topbar .db-subtitle { color: rgba(255,255,255,0.4); font-size: 11px; margin-top: 2px; }
+
+.db-close {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.6);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-body);
+}
+
+.db-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+.db-tab {
+  padding: 8px 14px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+.db-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.db-body { overflow-y: auto; flex: 1; padding: 12px; }
+
+.db-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.db-table th {
+  color: var(--gold);
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(232,201,109,0.2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.db-table td {
+  color: rgba(255,255,255,0.75);
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  white-space: nowrap;
+}
+.db-table tr:last-child td { border-bottom: none; }
+.db-table tr.new-row td    { color: #6ef59e; }
+
+.db-pill {
+  display: inline-block;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 9px; font-weight: 600;
+}
+.db-pill.s { background: rgba(46,122,79,0.3);   color: #6ef59e; }
+.db-pill.p { background: rgba(160,124,32,0.3);  color: #e8c96d; }
+.db-pill.d { background: rgba(184,50,50,0.3);   color: #f5a0a0; }
+
+.db-count { color: rgba(255,255,255,0.3); font-size: 10px; margin-bottom: 8px; }
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
